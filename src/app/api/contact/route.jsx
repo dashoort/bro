@@ -46,10 +46,15 @@ export async function POST(request) {
     try {
         // Extraction des données du body
         const body = await request.json();
-        const { name, email, subject, message } = body;
+        const { name, email, subject, message, consent } = body;
 
         // ==================== VALIDATION ====================
         const errors = [];
+
+        // Consentement obligatoire au traitement des données personnelles (152-ФЗ)
+        if (consent !== true) {
+            errors.push("Требуется согласие на обработку персональных данных");
+        }
 
         if (!name || name.trim().length < 2) {
             errors.push("Требуется имя (минимум 2 символа)");

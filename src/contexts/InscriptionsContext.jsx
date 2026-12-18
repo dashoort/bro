@@ -99,9 +99,8 @@ export const InscriptionsProvider = ({ children }) => {
         }
 
         const data = await response.json();
-        const removed = inscriptions.find(item => item.id === id);
-        if (removed) cachedUserInscriptions.current.push(removed);
-        // Bug corrigé : utilisation de 'inscription' au lieu de 'event'
+        // Не возвращаем удалённую запись в кэш: иначе она осталась бы в списке
+        // записей пользователя до перезагрузки страницы (см. getInscriptionByUser).
         setInscriptions(prevInscriptions => prevInscriptions.filter(inscription => inscription.id !== id));
         return data;
     }, [inscriptions]);

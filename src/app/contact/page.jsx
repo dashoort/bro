@@ -44,6 +44,7 @@ export default function ContactPage() {
     const email = emailInput ?? user?.email ?? '';
     const [subject, setSubject] = useState('');
     const [message, setMessage] = useState('');
+    const [consent, setConsent] = useState(false);
 
     // États UI
     const [errors, setErrors] = useState({});
@@ -111,7 +112,7 @@ export default function ContactPage() {
             const response = await fetch('/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name, email, subject, message }),
+                body: JSON.stringify({ name, email, subject, message, consent }),
             });
 
             if (!response.ok) {
@@ -221,8 +222,22 @@ export default function ContactPage() {
                                     </div>
                                 </div>
 
+                                {/* Consentement obligatoire au traitement des données personnelles */}
+                                <div className="flex items-start gap-2">
+                                    <input
+                                        type="checkbox"
+                                        id="consent"
+                                        checked={consent}
+                                        onChange={e => setConsent(e.target.checked)}
+                                        className="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600"
+                                    />
+                                    <label htmlFor="consent" className="text-sm text-gray-600">
+                                        Я даю согласие на обработку моих персональных данных (имя, адрес электронной почты и содержание сообщения) в соответствии с <Link href="/mentions-legales" className="text-indigo-600 hover:underline">политикой обработки персональных данных</Link>.
+                                    </label>
+                                </div>
+
                                 {/* Bouton Submit */}
-                                <Button type="submit" disabled={isSubmitting} className="w-full">
+                                <Button type="submit" disabled={isSubmitting || !consent} className="w-full">
                                     {isSubmitting ? (
                                         <>
                                             <svg className="animate-spin h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
